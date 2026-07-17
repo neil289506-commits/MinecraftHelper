@@ -1,0 +1,30 @@
+<UserControl x:Class="MinecraftHelper.Views.MaterialView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Border CornerRadius="20" Background="{StaticResource CardBrush}" Margin="12" Padding="24">
+        <StackPanel>
+            <TextBlock Text="材料需求" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+            <TextBlock Text="輸入數量" Margin="0,12,0,4" Foreground="{StaticResource MutedBrush}"/>
+            <TextBox Text="{Binding Quantity}" Margin="0,0,0,8"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="開始計算" Command="{Binding CalculateCommand}" Margin="0,0,8,0"/>
+                <Button Content="清除" Command="{Binding ClearCommand}"/>
+            </StackPanel>
+            <TextBlock Text="物品轉 TXT" Margin="0,20,0,4" Foreground="{StaticResource MutedBrush}"/>
+            <TextBox Text="{Binding ItemInput}" Margin="0,0,0,8"/>
+            <Button Content="轉成 TXT" Command="{Binding ConvertToTxtCommand}"/>
+            <TextBox Text="{Binding TxtOutput}" IsReadOnly="True" TextWrapping="Wrap" Height="80" Margin="0,8,0,0" Background="{StaticResource PanelBrush}" Foreground="{StaticResource TextBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"/>
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="Orange" Margin="0,8,0,0"/>
+            <ItemsControl Margin="0,12,0,0" ItemsSource="{Binding Materials}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,6" Padding="10" CornerRadius="10" Background="{StaticResource PanelBrush}">
+                            <TextBlock Text="{Binding DisplayText}" Foreground="{StaticResource TextBrush}" FontSize="16"/>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Border>
+</UserControl>

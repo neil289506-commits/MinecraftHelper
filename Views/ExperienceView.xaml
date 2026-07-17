@@ -1,0 +1,19 @@
+<UserControl x:Class="MinecraftHelper.Views.ExperienceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Border CornerRadius="20" Background="{StaticResource CardBrush}" Margin="12" Padding="24">
+        <StackPanel>
+            <TextBlock Text="XP 計算" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+            <TextBlock Text="起始等級" Margin="0,12,0,4" Foreground="{StaticResource MutedBrush}"/>
+            <TextBox Text="{Binding StartLevel}" Margin="0,0,0,8"/>
+            <TextBlock Text="目標等級" Margin="0,0,0,4" Foreground="{StaticResource MutedBrush}"/>
+            <TextBox Text="{Binding EndLevel}" Margin="0,0,0,8"/>
+            <Button Content="計算 XP" Command="{Binding CalculateCommand}"/>
+            <TextBlock Text="總 XP" Margin="0,12,0,4" Foreground="{StaticResource MutedBrush}"/>
+            <TextBox Text="{Binding TotalXp}" Margin="0,0,0,8"/>
+            <Button Content="反查等級" Command="{Binding ReverseLookupCommand}"/>
+            <TextBlock Text="{Binding Result}" Margin="0,12,0,0" Foreground="{StaticResource TextBrush}"/>
+        </StackPanel>
+    </Border>
+</UserControl>
